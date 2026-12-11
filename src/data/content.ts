@@ -6,15 +6,14 @@ export const site = {
   name: "SCAELIFY",
   tagline: "SCALE SMARTER",
   description:
-    "SCAELIFY is a digital marketing & creative growth agency. We help brands grow through creative digital marketing, strategic execution, powerful content and digital experiences.",
+    "SCAELIFY is a digital marketing and branding agency in Ahmedabad offering brand strategy, creative design, social media marketing, performance marketing and website development to help businesses grow.",
   // Add your real inbox to enable one-click enquiries, or set
   // NEXT_PUBLIC_CONTACT_ENDPOINT in .env.local — see README.
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   socials: [
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "YouTube", href: "https://youtube.com" },
-    { label: "X", href: "https://x.com" },
+    { label: "Instagram", href: "https://www.instagram.com/scaelify?fqnt=MWhycDB2aDVqbmZtbg%3D%3D&utm_source=qr" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/scaelify" },
+    { label: "Behance", href: "https://www.behance.net/Scaelify" },
   ],
 };
 
@@ -135,57 +134,57 @@ export const filters = ["All", "Branding", "Marketing", "Creative", "Web"] as co
 
 export const serviceGroups = [
   {
-    title: "Strategy",
-    items: ["Brand Strategy", "Growth Strategy", "Positioning & Messaging", "Campaign Planning", "Market Insight"],
+    title: "STRATEGY",
+    items: ["Brand Strategy", "Brand Positioning", "Market Research", "Growth Planning", "Campaign Strategy"],
   },
   {
-    title: "Creative",
-    items: ["Creative Content Production", "Video Editing & Motion Graphics", "Social Media Content", "Digital Branding", "Art Direction"],
+    title: "BRANDING",
+    items: ["Brand Identity", "Logo & Visual Systems", "Creative Direction", "Graphic Design", "Digital Branding"],
   },
   {
-    title: "Growth",
-    items: ["Social Media Marketing", "Performance Marketing", "Content Distribution", "Optimisation & Testing", "Analytics & Reporting"],
+    title: "MARKETING",
+    items: ["Social Media Marketing", "Performance Marketing", "Paid Advertising", "Content Strategy", "Campaign Management"],
   },
   {
-    title: "Digital",
-    items: ["Website Development", "Landing Pages", "Digital Experiences", "Content Systems", "Creative Technology"],
+    title: "WEB SOLUTIONS",
+    items: ["Website Design & Development", "Landing Page Design", "Digital Experiences", "SEO & Search Visibility", "Conversion Optimisation"],
   },
 ];
 
 export const approach = [
   {
     n: "01",
-    title: "Strategy",
-    a: "insight",
-    b: "positioning",
-    text: "We start with the business goal — audience, offer and the sharpest possible position in the market.",
+    title: "STRATEGY",
+    a: "The foundation of every great brand.",
+    b: "",
+    text: "Brand strategy, market research, audience insights, positioning and growth planning to build a clear path forward.",
     poster: "/assets/thumbnails/at-work.jpg",
     video: "/assets/videos/at-work.mp4",
   },
   {
     n: "02",
-    title: "Creative",
-    a: "content",
-    b: "design",
-    text: "Ideas become films, visuals and campaigns built to be noticed, remembered and shared.",
+    title: " CREATIVE",
+    a: "Creativity with a distinct point of view.",
+    b: "",
+    text: "Creative direction, brand identity, graphic design, content production, video editing and campaign visuals.",
     poster: "/assets/thumbnails/seen.jpg",
     video: "/assets/videos/seen.mp4",
   },
   {
     n: "03",
-    title: "Execution",
-    a: "performance",
-    b: "precision",
-    text: "Campaigns ship across channels with performance marketing discipline behind every post and placement.",
+    title: " EXECUTION",
+    a: "Ideas into action. Results into growth.",
+    b: "",
+    text: "Social media management, performance marketing, paid advertising, campaign execution and analytics.",
     poster: "/assets/thumbnails/light-figure.jpg",
     video: "/assets/videos/light-figure.mp4",
   },
   {
     n: "04",
-    title: "Growth",
-    a: "optimise",
-    b: "scale",
-    text: "We read the data, double down on what works and scale it — smarter, every single cycle.",
+    title: "GROWTH",
+    a: "Growth by design.",
+    b: "",
+    text: "SEO, lead generation, conversion strategy and performance analytics to strengthen digital presence and maximise business potential.",
     poster: "/assets/thumbnails/burning-chair.jpg",
     video: "/assets/videos/burning-chair.mp4",
   },
@@ -194,9 +193,11 @@ export const approach = [
 /** Content themes visible across the SCAELIFY studio library.
     Shown as focus areas — not as a client list. */
 export const focusAreas = [
-  { label: "Fashion & Style", count: 4 },
-  { label: "Food & Lifestyle", count: 3 },
-  { label: "Interiors & DIY", count: 2 },
-  { label: "Beauty & Routine", count: 2 },
-  { label: "Editorial & Print", count: 3 },
+  { label: "FASHION & LIFESTYLE", count: 4 },
+  { label: "FOOD & HOSPITALITY", count: 3 },
+  { label: "BEAUTY & WELLNESS", count: 2 },
+  { label: "HOME & INTERIORS", count: 2 },
+  { label: "HEALTH & NUTRITION", count: 3 },
+  { label: "REAL ESTATE & DEVELOPMENTS", count: 4 },
+  { label: "BUSINESS & PROFESSIONAL SERVICES", count: 3 },
 ];

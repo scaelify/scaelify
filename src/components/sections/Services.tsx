@@ -7,7 +7,7 @@ export default function Services() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 data-reveal className="display-2">What<br />We Do</h2>
           <p data-reveal className="max-w-sm text-base leading-relaxed text-ink/60">
-            We build standout digital products and experiences that move our clients’ brands forward — across four connected capabilities.
+            We bring strategy, creativity and technology together to build stronger brands and create meaningful digital growth.
           </p>
         </div>
 
@@ -29,7 +29,7 @@ export default function Services() {
             </div>
           ))}
         </div>
-        <p data-reveal className="mt-10 text-xs uppercase tracking-[0.28em] text-ink/40">Tap a capability to start a conversation ↗</p>
+        <p data-reveal className="mt-10 text-xs uppercase tracking-[0.28em] text-ink/40">Tap a capability to start a conversation </p>
       </div>
     </section>
   );

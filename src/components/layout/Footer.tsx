@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <Image src="/assets/logo/scaelify-logo-white.png" alt="SCAELIFY — Scale Smarter" width={1800} height={426} className="h-10 w-auto" />
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-paper/60">
-              Digital marketing &amp; creative growth agency. Creative, strategy and powerful content — built to help brands scale smarter.
+              An independent creative and digital growth agency. We bring strategy, branding and performance together to build distinctive brands and drive meaningful growth.
             </p>
           </div>
           <nav className="md:col-span-3" aria-label="Footer">
@@ -33,12 +33,19 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 select-none overflow-hidden" aria-hidden="true">
-          <p className="whitespace-nowrap text-center font-display text-[13.5vw] font-extrabold uppercase leading-[0.85] tracking-[-0.03em] text-paper/[0.13]">SCAELIFY</p>
+          <Image
+            src="/assets/logo/scaelify-logo-white.png"
+            alt=""
+            width={1800}
+            height={426}
+            sizes="(max-width: 768px) 100vw, 1300px"
+            className="mx-auto h-auto w-full max-w-[1300px] opacity-[0.13]"
+          />
         </div>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs uppercase tracking-[0.18em] text-paper/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} SCAELIFY. All rights reserved.</p>
-          <p>Scale Smarter</p>
+          <p>Ahmedabad, India.</p>
         </div>
       </div>
     </footer>

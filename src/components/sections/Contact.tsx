@@ -50,11 +50,11 @@ export default function Contact() {
     <section id="contact" className="relative overflow-hidden bg-ink">
       <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
         <p data-reveal className="eyebrow text-smoke">Let’s Talk</p>
-        <h2 data-reveal className="display-2 mt-5">Ready to<br />Scale Your<br /><span className="text-smoke">Brand?</span></h2>
+        <h2 data-reveal className="display-2 mt-5">READY TO MAKE<br />YOUR NEXT<br /><span className="text-smoke">MOVE?</span></h2>
 
-        <form onSubmit={submit} data-reveal className="mt-14 max-w-4xl text-xl leading-relaxed md:text-3xl" noValidate>
+        <form onSubmit={submit} data-reveal className="mt-14 w-full max-w-6xl text-xl leading-relaxed md:text-3xl" noValidate>
           <p className="flex flex-wrap items-baseline gap-x-3 gap-y-4">
-            <span className="text-paper/60">*Hello SCAELIFY, my name is</span>
+            <span className="text-paper/60">Hello SCAELIFY, I'm</span>
             <input required value={form.name} onChange={set("name")} placeholder="your name" aria-label="Your name"
               className="min-w-44 flex-1 border-b border-white/30 bg-transparent pb-1 font-semibold placeholder:text-paper/25" />
             <span className="text-paper/60">from</span>
@@ -62,13 +62,13 @@ export default function Contact() {
               className="min-w-44 flex-1 border-b border-white/30 bg-transparent pb-1 font-semibold placeholder:text-paper/25" />
           </p>
           <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-4">
-            <span className="text-paper/60">*Reach me at</span>
+            <span className="text-paper/60">Reach me at</span>
             <input required type="email" value={form.email} onChange={set("email")} placeholder="you@company.com" aria-label="Email"
               className="min-w-56 flex-1 border-b border-white/30 bg-transparent pb-1 font-semibold placeholder:text-paper/25" />
           </p>
           <label className="mt-10 block">
-            <span className="text-paper/60">About the project</span>
-            <textarea value={form.details} onChange={set("details")} rows={3} placeholder="Goals, timeline, budget — anything that helps…" aria-label="Project details"
+            <span className="text-paper/60">Tell us a little about your project.</span>
+            <textarea value={form.details} onChange={set("details")} rows={3} placeholder="Your vision, requirements, timeline and budget..." aria-label="Project details"
               className="mt-3 w-full resize-none border-b border-white/30 bg-transparent pb-2 text-lg font-medium placeholder:text-paper/25 md:text-xl" />
           </label>
 

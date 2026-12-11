@@ -1,6 +1,6 @@
 import { ArrowUpRight, Plus } from "lucide-react";
 
-const badges = ["Vision.", "Clarity.", "Flow.", "Execution.", "Content.", "Growth."];
+const badges = ["STRATEGY.", "BRANDING.", "DESIGN.", "CONTENT.", "MARKETING.", "GROWTH.","DIGITAL.","IMPACT.","PRECISION.","POSITIONING","PERFORMANCE."];
 
 export default function Intro() {
   return (
@@ -8,12 +8,12 @@ export default function Intro() {
       <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
         <p data-reveal className="eyebrow text-ink/50">Who we are</p>
         <h2 data-reveal className="mt-6 max-w-6xl text-[clamp(1.9rem,4.6vw,4.3rem)] font-semibold leading-[1.06] tracking-[-0.02em]">
-          We create premium digital experiences that express brand stories through design craft, powerful content, and strategic thinking.
+          We bring brands to life through thoughtful strategy, distinctive design and impactful marketing.
         </h2>
 
         <div className="mt-12 grid gap-10 md:grid-cols-12">
           <p data-reveal className="max-w-xl text-base leading-relaxed text-ink/65 md:col-span-6 md:text-lg">
-            SCAELIFY is a digital marketing &amp; creative growth agency. We combine strategy, creative production and performance marketing into one system — so every film, post and page is built to move a brand forward, not just fill a feed.
+            SCAELIFY is a creative and digital marketing agency focused on building brands and driving business growth. From brand identity and creative direction to digital strategy and performance marketing, we bring every element together to create a stronger market presence.
           </p>
           <div data-reveal className="flex flex-wrap content-start gap-2.5 md:col-span-6" aria-label="Principles">
             {badges.map((b, i) => (
@@ -28,7 +28,7 @@ export default function Intro() {
             Got<br />Project?
           </a>
           <p className="max-w-xs text-sm leading-relaxed text-ink/55">
-            Tap to start — tell us where your brand is, and where it needs to be. <ArrowUpRight className="inline" size={15} />
+            Tap to start - tell us where your brand is, and where it needs to be. <ArrowUpRight className="inline" size={15} />
           </p>
         </div>
       </div>
@@ -38,7 +38,7 @@ export default function Intro() {
         <div className="animate-marquee flex w-max whitespace-nowrap">
           {[0, 1].map((n) => (
             <span key={n} className="pr-8 text-xl font-bold uppercase tracking-tight md:text-3xl">
-              Social Media ✦ Performance Marketing ✦ Brand Strategy ✦ Content Production ✦ Motion Graphics ✦ Web Development ✦&nbsp;
+              Branding ✦ Performance Marketing ✦ Digital Marketing ✦ Creative & Content ✦ SEO & Growth Strategy ✦ Web Design & Development ✦&nbsp;
             </span>
           ))}
         </div>

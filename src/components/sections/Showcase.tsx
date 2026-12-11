@@ -3,11 +3,11 @@ import { focusAreas } from "@/data/content";
 export default function Showcase() {
   return (
     <section className="border-t border-ink/10 bg-paper text-ink">
-      <div className="mx-auto max-w-[1600px] px-5 pb-20 md:px-10 md:pb-28">
+      <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-20 md:px-10 md:pt-28 md:pb-28">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 data-reveal className="display-3">Where We<br />Create</h2>
+          <h2 data-reveal className="display-3">INDUSTRIES WE <br />SERVE</h2>
           <p data-reveal className="max-w-sm text-sm leading-relaxed text-ink/55">
-            Content themes running through the SCAELIFY studio library — the worlds we build creative for. (We only showcase real work; no borrowed logos.)
+            Working across industries, partnering with ambitious brands and creating meaningful brand experiences.
           </p>
         </div>
         <div className="mt-10 border-t border-ink/15">
