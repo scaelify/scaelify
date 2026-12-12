@@ -1,19 +1,19 @@
 import { ArrowDown, ArrowUpRight, Asterisk } from "lucide-react";
+import HeroAutoScroll from "@/components/sections/HeroAutoScroll";
 
 const word = "SCAELIFY".split("");
 
 export default function Hero() {
   return (
     <section id="home" className="relative overflow-hidden bg-ink pt-28 md:pt-36">
-      {/* faint grid backdrop */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:linear-gradient(to_right,#EDEAE2_1px,transparent_1px),linear-gradient(to_bottom,#EDEAE2_1px,transparent_1px)] [background-size:72px_72px]" />
+      <HeroAutoScroll />
 
       <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
-        <div data-hero-fade className="flex flex-wrap items-center justify-between gap-3 py-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-paper/70">
+        {/* <div data-hero-fade className="flex flex-wrap items-center justify-between gap-3 py-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-paper/70">
           <span className="inline-flex items-center gap-2"><Asterisk size={14} className="animate-spin-slow text-accent" /> Scale Smarter</span>
           <span className="hidden md:inline">Marketing . Strategy . Growth</span>
           <span>Amplify Faster</span>
-        </div>
+        </div> */}
 
         <h1 aria-label="SCAELIFY" className="mt-6 flex justify-between overflow-hidden display-1">
           {word.map((l, i) => (<span key={i} aria-hidden className="hero-letter">{l}</span>))}
@@ -36,8 +36,8 @@ export default function Hero() {
 
       {/* cinematic brand reel — real SCAELIFY print & identity footage */}
       <div className="relative mx-auto max-w-[1600px] px-5 pb-6 md:px-10">
-        <figure data-clip className="relative overflow-hidden rounded-3xl">
-          <video className="aspect-[4/3] w-full object-cover sm:aspect-video" autoPlay muted loop playsInline preload="metadata"
+        <figure data-clip data-hero-video className="scroll-mt-16 relative overflow-hidden rounded-3xl">
+          <video className="h-[calc(100svh-4rem)] min-h-[320px] w-full object-cover" autoPlay muted loop playsInline preload="metadata"
             poster="/assets/thumbnails/hero-poster.jpg" aria-label="SCAELIFY brand film — editorial print and identity system">
             <source src="/assets/videos/hero-reel.mp4" type="video/mp4" />
           </video>
@@ -51,7 +51,7 @@ export default function Hero() {
       </div>
 
       {/* capabilities strip, Hobro-style */}
-      <div className="relative mx-auto max-w-[1600px] px-5 pb-14 md:px-10">
+      <div className="relative mx-auto max-w-[1600px] px-5 pb-20 md:px-10 md:pb-32">
         <a href="#contact" data-reveal className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 px-5 py-5 transition-colors hover:border-paper/40 md:px-8">
           <span className="display-3 !text-[clamp(1.3rem,3vw,2.4rem)]">The next chapter of your brand  <span className="text-smoke"> starts here.</span></span>
           <span className="inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-[12px] font-bold uppercase tracking-[0.16em] text-ink transition-transform group-hover:scale-[1.03]">Let's Build <ArrowUpRight size={15} /></span>

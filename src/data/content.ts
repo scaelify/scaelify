@@ -23,6 +23,7 @@ export const nav = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
+  { label: "Careers", href: "#careers" },
 ];
 
 export type Project = {

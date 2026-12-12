@@ -8,11 +8,11 @@ import { site } from "@/data/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: "SCAELIFY — Digital Marketing & Creative Growth Agency | Scale Smarter",
+  title: "SCAELIFY - Digital Marketing & Creative Growth Agency | Scale Smarter",
   description: site.description,
   keywords: ["SCAELIFY", "digital marketing agency", "creative agency", "brand strategy", "performance marketing", "content production"],
   openGraph: {
-    title: "SCAELIFY — Scale Smarter",
+    title: "SCAELIFY - Scale Smarter",
     description: site.description,
     type: "website",
     images: [{ url: "/assets/thumbnails/hero-poster.jpg", width: 1280, height: 720, alt: "SCAELIFY brand film" }],

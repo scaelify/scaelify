@@ -1,5 +1,3 @@
-import { ArrowUpRight, Plus } from "lucide-react";
-
 const badges = ["STRATEGY.", "BRANDING.", "DESIGN.", "CONTENT.", "MARKETING.", "GROWTH.","DIGITAL.","IMPACT.","PRECISION.","POSITIONING","PERFORMANCE."];
 
 export default function Intro() {
@@ -22,7 +20,7 @@ export default function Intro() {
           </div>
         </div>
 
-        <div data-reveal className="mt-14 flex flex-wrap items-center gap-6">
+        {/* <div data-reveal className="mt-14 flex flex-wrap items-center gap-6">
           <a href="#contact" className="group relative inline-flex h-32 w-32 items-center justify-center rounded-full border border-ink/30 text-center text-[13px] font-bold uppercase leading-tight tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper md:h-36 md:w-36">
             <Plus size={16} className="absolute right-5 top-5 transition-transform duration-500 group-hover:rotate-90" />
             Got<br />Project?
@@ -30,19 +28,22 @@ export default function Intro() {
           <p className="max-w-xs text-sm leading-relaxed text-ink/55">
             Tap to start - tell us where your brand is, and where it needs to be. <ArrowUpRight className="inline" size={15} />
           </p>
-        </div>
+        </div> */}
       </div>
 
       {/* marquee */}
-      <div className="overflow-hidden border-y border-ink/12 py-4" aria-hidden="true">
-        <div className="animate-marquee flex w-max whitespace-nowrap">
-          {[0, 1].map((n) => (
-            <span key={n} className="pr-8 text-xl font-bold uppercase tracking-tight md:text-3xl">
-              Branding ✦ Performance Marketing ✦ Digital Marketing ✦ Creative & Content ✦ SEO & Growth Strategy ✦ Web Design & Development ✦&nbsp;
-            </span>
-          ))}
-        </div>
-      </div>
+      <div className="overflow-hidden border-y border-ink/12 py-8" aria-hidden="true">
+  <div className="animate-marquee flex w-max whitespace-nowrap">
+    {[0, 1].map((n) => (
+      <span
+        key={n}
+        className="pr-8 text-[72px] font-bold uppercase tracking-tight leading-none"
+      >
+        Branding  ✦  Performance Marketing  ✦  Digital Marketing  ✦  Creative & Content  ✦  SEO & Growth Strategy  ✦  Web Design & Development  ✦ &nbsp;
+      </span>
+    ))}
+  </div>
+</div>
     </section>
   );
 }

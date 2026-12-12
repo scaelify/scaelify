@@ -15,7 +15,7 @@ export default function Services() {
           {serviceGroups.map((g, gi) => (
             <div key={g.title} data-reveal data-delay={gi * 0.08}>
               <h3 className="flex items-baseline gap-3 border-t-2 border-ink pt-4 text-xl font-bold uppercase tracking-tight">
-                <span className="text-xs text-ink/40">0{gi + 1}</span>{g.title}
+                <span className="text-xs text-ink/40"></span>{g.title}
               </h3>
               <ul className="mt-5 space-y-1">
                 {g.items.map((item) => (
@@ -29,7 +29,7 @@ export default function Services() {
             </div>
           ))}
         </div>
-        <p data-reveal className="mt-10 text-xs uppercase tracking-[0.28em] text-ink/40">Tap a capability to start a conversation </p>
+
       </div>
     </section>
   );
