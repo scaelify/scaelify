@@ -17,6 +17,13 @@ npm run build
 npm run start
 ```
 
+## Deploying to Vercel
+
+Set the Vercel project's Root Directory to the repository root (`.`), where
+`package.json` lives. Use the Next.js framework preset and `npm run build` as
+the build command; leave the Output Directory unset so Vercel detects Next.js'
+`.next` output automatically.
+
 ## Stack
 
 Next.js 14 · React 18 · TypeScript · Tailwind CSS · GSAP + ScrollTrigger · Lenis smooth scroll · Lucide icons
