@@ -1,20 +1,16 @@
-import { ArrowDown, ArrowUpRight, Asterisk } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import AmbientVideo from "@/components/media/AmbientVideo";
 import HeroAutoScroll from "@/components/sections/HeroAutoScroll";
 
 const word = "SCAELIFY".split("");
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-ink pt-28 md:pt-36">
+    <section id="home" className="band overflow-hidden bg-ink pt-28 md:pt-36">
       <HeroAutoScroll />
 
       <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
-        {/* <div data-hero-fade className="flex flex-wrap items-center justify-between gap-3 py-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-paper/70">
-          <span className="inline-flex items-center gap-2"><Asterisk size={14} className="animate-spin-slow text-accent" /> Scale Smarter</span>
-          <span className="hidden md:inline">Marketing . Strategy . Growth</span>
-          <span>Amplify Faster</span>
-        </div> */}
-
         <h1 aria-label="SCAELIFY" className="mt-6 flex justify-between overflow-hidden display-1">
           {word.map((l, i) => (<span key={i} aria-hidden className="hero-letter">{l}</span>))}
         </h1>
@@ -27,9 +23,9 @@ export default function Hero() {
             <a href="#work" className="btn-sweep inline-flex items-center gap-2 rounded-full bg-paper px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink btn-sweep-dark">
               Our  work <ArrowDown size={15} />
             </a>
-            <a href="#contact" className="btn-sweep inline-flex items-center gap-2 rounded-full border border-paper/40 px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em]">
+            <Link href="/contact" className="btn-sweep inline-flex items-center gap-2 rounded-full border border-paper/40 px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em]">
               Start a project <ArrowUpRight size={15} />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -37,10 +33,8 @@ export default function Hero() {
       {/* cinematic brand reel — real SCAELIFY print & identity footage */}
       <div className="relative mx-auto max-w-[1600px] px-5 pb-6 md:px-10">
         <figure data-clip data-hero-video className="scroll-mt-16 relative overflow-hidden rounded-3xl">
-          <video className="h-[calc(100svh-4rem)] min-h-[320px] w-full object-cover" autoPlay muted loop playsInline preload="metadata"
-            poster="/assets/thumbnails/hero-poster.jpg" aria-label="SCAELIFY brand film — editorial print and identity system">
-            <source src="/assets/videos/hero-reel.mp4" type="video/mp4" />
-          </video>
+          <AmbientVideo className="h-[calc(100svh-4rem)] min-h-[320px] w-full object-cover" src="/assets/videos/hero-reel.mp4"
+            poster="/assets/thumbnails/hero-poster.jpg" label="SCAELIFY brand film — editorial print and identity system" />
           <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/80 to-transparent p-5 md:p-8">
             <span className="eyebrow text-paper/85">Scaelify — Scale Smarter. </span>
             <span className="hidden items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-paper/70 sm:flex">
@@ -52,10 +46,10 @@ export default function Hero() {
 
       {/* capabilities strip, Hobro-style */}
       <div className="relative mx-auto max-w-[1600px] px-5 pb-20 md:px-10 md:pb-32">
-        <a href="#contact" data-reveal className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 px-5 py-5 transition-colors hover:border-paper/40 md:px-8">
+        <Link href="/contact" data-reveal className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 px-5 py-5 transition-colors hover:border-paper/40 md:px-8">
           <span className="display-3 !text-[clamp(1.3rem,3vw,2.4rem)]">The next chapter of your brand  <span className="text-smoke"> starts here.</span></span>
           <span className="inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-[12px] font-bold uppercase tracking-[0.16em] text-ink transition-transform group-hover:scale-[1.03]">Let's Build <ArrowUpRight size={15} /></span>
-        </a>
+        </Link>
       </div>
     </section>
   );

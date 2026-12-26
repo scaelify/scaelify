@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 export default function Preloader() {
+  // Brand moment on the homepage only; inner pages open straight away.
+  const onHome = usePathname() === "/";
   const [visible, setVisible] = useState(true);
-  const [mounted, setMounted] = useState(true);
+  const [mounted, setMounted] = useState(onHome);
 
   useEffect(() => {
     const hideTimer = window.setTimeout(() => setVisible(false), 1700);

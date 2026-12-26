@@ -4,7 +4,10 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Play, X } from "lucide-react";
+import PreviewVideo from "@/components/media/PreviewVideo";
+import { ButtonLink } from "@/components/ui/Button";
 import { projects, type Project } from "@/data/content";
+import { useDialog } from "@/lib/useDialog";
 
 function Card({
   p,
@@ -15,31 +18,15 @@ function Card({
   onOpen: (p: Project) => void;
   wide?: boolean;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const play = () => {
-    videoRef.current?.play().catch(() => {});
-  };
-
-  const stop = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
-  };
-
   return (
     <article
       className={`card group ${wide ? "lg:col-span-2" : "lg:col-span-1"}`}
       data-reveal
+      data-preview
     >
       <button
         type="button"
         onClick={() => onOpen(p)}
-        onMouseEnter={play}
-        onMouseLeave={stop}
-        onFocus={play}
-        onBlur={stop}
         className="block w-full text-left"
         aria-label={`Open project: ${p.title}`}
       >
@@ -67,18 +54,7 @@ function Card({
                 className="object-cover"
               />
 
-              <video
-                ref={videoRef}
-                className="absolute inset-0 h-full w-full object-cover"
-                muted
-                loop
-                playsInline
-                preload="none"
-                poster={p.poster}
-                aria-hidden="true"
-              >
-                <source src={p.src} type="video/mp4" />
-              </video>
+              <PreviewVideo src={p.src} />
             </>
           ) : (
             <Image
@@ -125,14 +101,17 @@ function Card({
   );
 }
 
-export default function Projects() {
+/** `caseStudies`: ids that have a page under /work. */
+export default function Projects({ caseStudies }: { caseStudies: string[] }) {
   const [active, setActive] = useState<Project | null>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  useDialog(active !== null, dialog, () => setActive(null));
 
   // Show only 7 projects
   const displayedProjects = projects.slice(0, 7);
 
   return (
-    <section id="work" className="bg-ink">
+    <section id="work" className="band bg-ink">
       <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
 
         {/* SECTION HEADING */}
@@ -179,6 +158,8 @@ export default function Projects() {
       {/* PROJECT MODAL */}
       {active && (
         <div
+          ref={dialog}
+          data-lenis-prevent
           className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
@@ -246,6 +227,11 @@ export default function Projects() {
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-paper/65">
               {active.description}
             </p>
+            {caseStudies.includes(active.id) && (
+              <ButtonLink href={`/work/${active.id}`} variant="outline" className="mt-5">
+                View project <ArrowUpRight size={15} />
+              </ButtonLink>
+            )}
           </div>
         </div>
       )}

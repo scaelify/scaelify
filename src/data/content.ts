@@ -1,14 +1,16 @@
 /* ------------------------------------------------------------------ */
-/*  SCAELIFY — central content file. Edit text, media & links here.    */
+/*  SCAELIFY — homepage content, site details and the project list.    */
+/*  Other pages: navigation.ts, services.ts, work.ts, about.ts,        */
+/*  careers.ts and contact.ts in this folder.                          */
 /* ------------------------------------------------------------------ */
 
 export const site = {
   name: "SCAELIFY",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://scaelify.com").replace(/\/$/, ""),
   tagline: "SCALE SMARTER",
   description:
     "SCAELIFY is a digital marketing and branding agency in Ahmedabad offering brand strategy, creative design, social media marketing, performance marketing and website development to help businesses grow.",
-  // Add your real inbox to enable one-click enquiries, or set
-  // NEXT_PUBLIC_CONTACT_ENDPOINT in .env.local — see README.
+  // This address is shown for direct contact links; form delivery is configured server-side.
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/scaelify?fqnt=MWhycDB2aDVqbmZtbg%3D%3D&utm_source=qr" },
@@ -16,15 +18,6 @@ export const site = {
     { label: "Behance", href: "https://www.behance.net/Scaelify" },
   ],
 };
-
-export const nav = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-  { label: "Careers", href: "#careers" },
-];
 
 export type Project = {
   id: string;

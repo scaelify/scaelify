@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="bg-paper text-ink">
+    <section id="about" className="band bg-paper text-ink">
       <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
 
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -11,7 +11,7 @@ export default function About() {
           {/* LEFT SIDE - ABOUT CONTENT */}
           <div className="lg:col-span-6">
 
-            <p data-reveal className="eyebrow text-ink/50">
+            <p data-reveal className="eyebrow text-ink/65">
               A LITTLE ABOUT US
             </p>
 
@@ -65,7 +65,6 @@ export default function About() {
                 src="/assets/images/brand-4.jpg"
                 alt="SCAELIFY editorial print system on a table"
                 fill
-                priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
                 data-parallax

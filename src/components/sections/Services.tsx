@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { serviceGroups } from "@/data/content";
+import { serviceGroupLinks } from "@/data/services";
 
 export default function Services() {
   return (
-    <section id="services" className="bg-paper text-ink">
+    <section id="services" className="band bg-paper text-ink">
       <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 data-reveal className="display-2">What<br />We Do</h2>
@@ -20,9 +22,9 @@ export default function Services() {
               <ul className="mt-5 space-y-1">
                 {g.items.map((item) => (
                   <li key={item}>
-                    <a href="#contact" className="group flex items-center justify-between border-b border-ink/10 py-2.5 text-[15px] font-medium text-ink/75 transition-all hover:pl-2 hover:text-ink">
+                    <Link href={serviceGroupLinks[g.title] ?? "/services"} className="group flex items-center justify-between border-b border-ink/10 py-2.5 text-[15px] font-medium text-ink/75 transition-all hover:pl-2 hover:text-ink">
                       {item}<span className="opacity-0 transition-opacity group-hover:opacity-100">→</span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

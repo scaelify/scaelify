@@ -7,6 +7,9 @@ import Projects from "@/components/sections/Projects";
 import About from "@/components/sections/About";
 import Showcase from "@/components/sections/Showcase";
 import Contact from "@/components/sections/Contact";
+import { work } from "@/data/work";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -16,7 +19,7 @@ export default function Home() {
       <Services />
       <Approach />
       <FeaturedWork />
-      <Projects />
+      <Projects caseStudies={work.map((item) => item.id)} />
       <About />
       <Showcase />
       <Contact />
