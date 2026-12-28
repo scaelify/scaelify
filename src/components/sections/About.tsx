@@ -62,7 +62,7 @@ export default function About() {
               className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-xl"
             >
               <Image
-                src="/assets/images/brand-4.jpg"
+                src="/assets/images/heroabout1.png"
                 alt="SCAELIFY editorial print system on a table"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -77,7 +77,7 @@ export default function About() {
               className="relative aspect-[4/3] overflow-hidden rounded-xl"
             >
               <Image
-                src="/assets/images/brand-1.jpg"
+                src="/assets/images/heroabout2.png"
                 alt="SCAELIFY Scale Smarter newspaper spread"
                 fill
                 sizes="(max-width: 1024px) 50vw, 25vw"
@@ -91,7 +91,7 @@ export default function About() {
               className="relative aspect-[4/3] overflow-hidden rounded-xl"
             >
               <Image
-                src="/assets/images/brand-5.jpg"
+                src="/assets/images/heroabout3.png"
                 alt="SCAELIFY S mark on a tablet"
                 fill
                 sizes="(max-width: 1024px) 50vw, 25vw"

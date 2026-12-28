@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: site.description,
     siteName: "SCAELIFY",
     type: "website",
-    images: [{ url: "/assets/thumbnails/hero-poster.jpg", width: 1280, height: 720, alt: "SCAELIFY brand film" }],
+    images: [{ url: "/assets/logo/asset 8-.svg", width: 1280, height: 720, alt: "SCAELIFY brand film" }],
   },
   twitter: { card: "summary_large_image", title: "SCAELIFY — Scale Smarter", description: site.description },
 };
