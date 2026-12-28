@@ -14,7 +14,6 @@ export default function Showcase() {
           {focusAreas.map((a) => (
             <div key={a.label} data-reveal className="group flex cursor-default items-center justify-between border-b border-ink/15 py-5 transition-all hover:pl-3">
               <span className="text-2xl font-bold uppercase tracking-tight md:text-4xl">{a.label}</span>
-              <span className="text-sm font-semibold text-ink/65">({a.count})</span>
             </div>
           ))}
         </div>

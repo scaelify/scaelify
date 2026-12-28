@@ -3,8 +3,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Play, X } from "lucide-react";
-import PreviewVideo from "@/components/media/PreviewVideo";
+import { ArrowUpRight, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { projects, type Project } from "@/data/content";
 import { useDialog } from "@/lib/useDialog";
@@ -34,31 +33,13 @@ function Card({
         <div
           className={`card-media media-no-fluid relative overflow-hidden rounded-2xl bg-coal ${
             wide
-              ? "aspect-[16/9]"
-              : p.ratio === "portrait"
-                ? "aspect-[3/4]"
-                : "aspect-[16/10]"
+              ? "aspect-[16/9] lg:aspect-auto lg:h-[clamp(20rem,26vw,29rem)]"
+              : "aspect-[16/10] lg:aspect-auto lg:h-[clamp(20rem,26vw,29rem)]"
           }`}
         >
-          {p.kind === "video" ? (
-            <>
-              <Image
-                src={p.poster!}
-                alt={p.title}
-                fill
-                sizes={
-                  wide
-                    ? "(max-width:1024px) 100vw, 66vw"
-                    : "(max-width:768px) 100vw, 33vw"
-                }
-                className="object-cover"
-              />
-
-              <PreviewVideo src={p.src} />
-            </>
-          ) : (
+          {p.thumbnail ? (
             <Image
-              src={p.src}
+              src={p.thumbnail}
               alt={p.title}
               fill
               sizes={
@@ -68,15 +49,15 @@ function Card({
               }
               className="object-cover"
             />
+          ) : (
+            <div className="flex h-full items-center justify-center px-6 text-center text-2xl font-bold text-paper/45 md:text-3xl">
+              {p.title}
+            </div>
           )}
 
           {/* PLAY / ARROW ICON */}
           <span className="card-arrow absolute bottom-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-paper/40 bg-ink/40 backdrop-blur">
-            {p.kind === "video" ? (
-              <Play size={15} />
-            ) : (
-              <ArrowUpRight size={16} />
-            )}
+            <ArrowUpRight size={16} />
           </span>
         </div>
 
@@ -87,13 +68,15 @@ function Card({
               {p.title}
             </h3>
 
-            <p className="mt-1 line-clamp-2 max-w-md text-sm leading-relaxed text-paper/55">
-              {p.description}
-            </p>
+            {p.description && (
+              <p className="mt-1 line-clamp-2 max-w-md text-sm leading-relaxed text-paper/55">
+                {p.description}
+              </p>
+            )}
           </div>
 
           <span className="mt-1 hidden shrink-0 text-xs uppercase tracking-[0.2em] text-smoke sm:block">
-            {p.kind === "video" ? "Film" : "Case"}
+            Case
           </span>
         </div>
       </button>
@@ -107,8 +90,7 @@ export default function Projects({ caseStudies }: { caseStudies: string[] }) {
   const dialog = useRef<HTMLDivElement>(null);
   useDialog(active !== null, dialog, () => setActive(null));
 
-  // Show only 7 projects
-  const displayedProjects = projects.slice(0, 7);
+  const displayedProjects = projects;
 
   return (
     <section id="work" className="band bg-ink">
@@ -129,8 +111,8 @@ export default function Projects({ caseStudies }: { caseStudies: string[] }) {
           data-reveal
           className="mt-6 max-w-xl text-base leading-relaxed text-paper/60"
         >
-          A selection of creative edits, brand films and digital work
-          from the SCAELIFY studio library. Hover to preview — tap to watch.
+          A selection of projects created for our clients. Select a project
+          to explore the work.
         </p>
 
         {/* ASYMMETRIC PROJECT GRID */}
@@ -174,8 +156,7 @@ export default function Projects({ caseStudies }: { caseStudies: string[] }) {
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>
                 <p className="eyebrow text-accent">
-                  {active.category} —{" "}
-                  {active.kind === "video" ? "Film" : "Case"}
+                  {active.category ? `${active.category} — ` : ""}Case
                 </p>
 
                 <h3 className="mt-1 text-3xl font-bold uppercase tracking-tight md:text-4xl">
@@ -194,39 +175,29 @@ export default function Projects({ caseStudies }: { caseStudies: string[] }) {
 
             {/* MODAL MEDIA */}
             <div
-              className={`media-no-fluid relative overflow-hidden rounded-2xl bg-coal ${
-                active.ratio === "portrait"
-                  ? "mx-auto aspect-[3/4] max-h-[70vh] w-auto"
-                  : "aspect-video w-full"
-              }`}
+              className="media-no-fluid relative aspect-video w-full overflow-hidden rounded-2xl bg-coal"
             >
-              {active.kind === "video" ? (
-                <video
-                  className="h-full w-full object-contain"
-                  controls
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster={active.poster}
-                >
-                  <source src={active.src} type="video/mp4" />
-                </video>
-              ) : (
+              {active.thumbnail ? (
                 <Image
-                  src={active.src}
+                  src={active.thumbnail}
                   alt={active.title}
                   fill
                   sizes="900px"
                   className="object-cover"
                 />
+              ) : (
+                <div className="flex h-full min-h-64 items-center justify-center px-6 text-center text-2xl font-bold text-paper/45">
+                  {active.title}
+                </div>
               )}
             </div>
 
             {/* MODAL DESCRIPTION */}
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-paper/65">
-              {active.description}
-            </p>
+            {active.description && (
+              <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-paper/65">
+                {active.description}
+              </p>
+            )}
             {caseStudies.includes(active.id) && (
               <ButtonLink href={`/work/${active.id}`} variant="outline" className="mt-5">
                 View project <ArrowUpRight size={15} />

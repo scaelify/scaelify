@@ -6,10 +6,9 @@ import { work } from "@/data/work";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Work: Brand Identity, Film and Digital",
-  description: "Brand systems, short films and digital work by SCAELIFY, a creative and digital growth agency in Ahmedabad, India.",
+  title: "Selected Work",
+  description: "Selected client projects by SCAELIFY, a creative and digital growth agency in Ahmedabad, India.",
   path: "/work",
-  image: "/assets/images/brand-2.jpg",
 });
 
 export default function WorkPage() {
@@ -17,7 +16,7 @@ export default function WorkPage() {
     <>
       <PageHero
         lines={["Made to be", "noticed."]}
-        intro="Our own brand, plus short films we made to test an idea. The films are studio concepts, not client commissions, and each one is labelled that way."
+        intro="A selection of projects created for brands across different industries."
       />
       <WorkGrid items={work} />
       <CallToAction

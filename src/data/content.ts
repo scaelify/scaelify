@@ -1,9 +1,3 @@
-/* ------------------------------------------------------------------ */
-/*  SCAELIFY — homepage content, site details and the project list.    */
-/*  Other pages: navigation.ts, services.ts, work.ts, about.ts,        */
-/*  careers.ts and contact.ts in this folder.                          */
-/* ------------------------------------------------------------------ */
-
 export const site = {
   name: "SCAELIFY",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://scaelify.com").replace(/\/$/, ""),
@@ -19,108 +13,225 @@ export const site = {
   ],
 };
 
+export type ProjectCategory = "Branding" | "Marketing" | "Creative" | "Web";
+
+export type Still = { src: string; alt: string; shape: "portrait" | "landscape" };
+
 export type Project = {
   id: string;
   title: string;
-  category: "Branding" | "Marketing" | "Creative" | "Web";
-  kind: "video" | "image";
-  src: string;
-  poster?: string;
+  category: ProjectCategory | "";
+  thumbnail: string;
   description: string;
-  ratio: "portrait" | "landscape";
+  status: string;
+  format: string;
+  disciplines: string[];
+  services: string[];
+  featured: boolean;
+  headline: string;
+  idea: string;
+  craft: string;
+  use: string;
+  stills: Still[];
 };
 
-/** Selected work — every asset below is a real SCAELIFY Drive asset. */
+/**
+ * Project content and media live together here.
+ * The copy below is editable sample wording; verify it against each real brief.
+ * Put assets in public/assets/projects/<id>/; set `thumbnail` to
+ * `/assets/projects/<id>/thumbnail.jpg`. Each project has nine still slots:
+ * set `src` to `still-01.jpg` through `still-09.jpg` and add descriptive `alt`.
+ */
 export const projects: Project[] = [
   {
-    id: "seen",
-    title: "Seen",
+    id: "maon",
+    title: "Maon",
+    category: "Branding",
+    thumbnail: "/assets/thumbnails/maon.png",
+    description: "A warm visual direction for Maon, shaped around the idea that interiors should feel personal and lived in.",
+    status: "Client work",
+    format: "Brand identity and campaign imagery",
+    disciplines: ["Brand Identity", "Art Direction", "Campaign Visuals"],
+    services: ["brand-strategy", "branding-creative"],
+    featured: true,
+    headline: "Spaces that feel like they already belong to you.",
+    idea: "This sample case study frames Maon around a simple idea: a room should feel personal, considered and genuinely lived in.",
+    craft: "Warm wood, soft neutrals and generous composition give the imagery a tactile, welcoming character.",
+    use: "The visual language can carry across digital storytelling, social content and printed brand touchpoints.",
+    stills: [
+      { src: "/assets/images/maon1.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/maon2.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/maon3.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/maon4.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/maon5.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/maon6.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/maon7.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/maon8.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/maon9.png", alt: "", shape: "landscape" },
+    ],
+  },
+  {
+    id: "luggify",
+    title: "Luggify",
     category: "Creative",
-    kind: "video",
-    src: "/assets/videos/seen.mp4",
-    poster: "/assets/thumbnails/seen.jpg",
-    description: "Cinematic vertical edit — a wall of screens, a single silhouette. Attention, framed.",
-    ratio: "portrait",
+    thumbnail: "/assets/thumbnails/luggify.png",
+    description: "A product-led visual direction for Luggify, bringing everyday utility and a distinct brand personality together.",
+    status: "Client work",
+    format: "Brand identity and product campaign",
+    disciplines: ["Creative Direction", "Product Imagery", "Graphic Design"],
+    services: ["branding-creative", "digital-marketing"],
+    featured: true,
+    headline: "A carry-everywhere essential, with a look of its own.",
+    idea: "This sample story treats the tote as more than a bag: a practical everyday piece with room for personal style.",
+    craft: "Clear product framing, confident typography and a flexible color system keep attention on the bag and its details.",
+    use: "The campaign direction can adapt to product pages, social posts and launch announcements.",
+    stills: [
+      { src: "/assets/images/luggify1.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/luggify2.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/luggify3.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/luggify4.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/luggify5.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/luggify6.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/luggify7.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/luggify8.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/luggify9.png", alt: "", shape: "landscape" },
+    ],
   },
   {
-    id: "brand-system",
-    title: "Scale Smarter — Editorial System",
-    category: "Branding",
-    kind: "image",
-    src: "/assets/images/brand-2.jpg",
-    poster: "/assets/images/brand-2.jpg",
-    description: "The SCAELIFY editorial system in print — identity, photography and typography in one spread.",
-    ratio: "landscape",
-  },
-  {
-    id: "portrait-series",
-    title: "Portrait Series",
-    category: "Branding",
-    kind: "video",
-    src: "/assets/videos/portrait-series.mp4",
-    poster: "/assets/thumbnails/portrait-series.jpg",
-    description: "Fashion-led portrait creative — layered frames, monochrome grade, editorial pace.",
-    ratio: "portrait",
-  },
-  {
-    id: "at-work",
-    title: "At Work",
+    id: "mistymug",
+    title: "Mistymug",
     category: "Marketing",
-    kind: "video",
-    src: "/assets/videos/at-work.mp4",
-    poster: "/assets/thumbnails/at-work.jpg",
-    description: "Behind-the-scenes content creative — process, people and craft, made to be watched.",
-    ratio: "portrait",
+    thumbnail: "/assets/thumbnails/mistymug.png",
+    description: "A friendly campaign direction for Mistymug, pairing coffee culture with an easygoing everyday feel.",
+    status: "Client work",
+    format: "Brand campaign and social content",
+    disciplines: ["Campaign Concept", "Content Direction", "Graphic Design"],
+    services: ["branding-creative", "digital-marketing"],
+    featured: false,
+    headline: "Good coffee, good company, and room for more.",
+    idea: "This sample direction presents Mistymug as a welcoming coffee brand with a broader everyday offer.",
+    craft: "Warm tones, expressive type and product-focused compositions create a relaxed, recognizable visual rhythm.",
+    use: "The system can carry across menus, packaging, in-store moments and social content.",
+    stills: [
+      { src: "/assets/images/mistymug1.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/mistymug2.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/mistymug3.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/mistymug4.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/mistymug5.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/mistymug6.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/mistymug7.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/mistymug8.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/mistymug9.png", alt: "", shape: "landscape" },
+    ],
   },
   {
-    id: "corridor",
-    title: "Into the Corridor",
+    id: "weir-wave",
+    title: "Weir Wave",
     category: "Creative",
-    kind: "video",
-    src: "/assets/videos/corridor.mp4",
-    poster: "/assets/thumbnails/corridor.jpg",
-    description: "Moody, slow-burn vertical film. Tension and depth built for social feeds.",
-    ratio: "portrait",
+    thumbnail: "/assets/thumbnails/wierwave.png",
+    description: "A confident, sunlit visual direction for Weir Wave swimwear, built around movement and color.",
+    status: "Client work",
+    format: "Brand identity and product campaign",
+    disciplines: ["Art Direction", "Product Imagery", "Campaign Design"],
+    services: ["branding-creative", "digital-marketing"],
+    featured: false,
+    headline: "A fresh point of view for days by the water.",
+    idea: "This sample case study explores a bright, energetic world for swimwear that feels relaxed, modern and self-assured.",
+    craft: "Fluid shapes, vibrant accents and movement-led imagery give the campaign a sense of momentum.",
+    use: "The visual direction is suited to seasonal launches, product stories and social-first campaign assets.",
+    stills: [
+      { src: "/assets/images/wierwave1.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/wierwave2.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/wierwave3.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/wierwave4.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/wierwave5.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/wierwave6.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/wierwave7.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/wierwave8.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/wierwave9.png", alt: "", shape: "landscape" },
+    ],
   },
   {
-    id: "digital-presence",
-    title: "SCAELIFY Digital Presence",
+    id: "vine-and-veil",
+    title: "Vine & Veil",
+    category: "Branding",
+    thumbnail: "/assets/thumbnails/vineveil.png",
+    description: "A refined, expressive identity direction for Vine & Veil, balancing a natural feel with clear brand presence.",
+    status: "Client work",
+    format: "Brand identity and visual direction",
+    disciplines: ["Brand Strategy", "Visual Identity", "Art Direction"],
+    services: ["brand-strategy", "branding-creative"],
+    featured: false,
+    headline: "A distinctive identity with a softer side.",
+    idea: "This sample direction brings together expressive character and a calm, considered presentation.",
+    craft: "Thoughtful typography, natural tones and spacious layouts give the identity room to breathe.",
+    use: "The identity can extend across digital touchpoints, printed pieces and campaign materials.",
+    stills: [
+      { src: "/assets/images/vineveil1.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/vineveil2.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/vineveil3.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/vineveil4.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/vineveil5.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/vineveil6.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/vineveil7.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/vineveil8.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/vineveil9.png", alt: "", shape: "landscape" },
+    ],
+  },
+
+  {
+    id: "the-decortown",
+    title: "The Decortown",
+    category: "Branding",
+    thumbnail: "/assets/thumbnails/decortown.png",
+    description: "A clear, contemporary visual direction for The Decortown and its world of decor and interiors.",
+    status: "Client work",
+    format: "Brand identity and digital visuals",
+    disciplines: ["Brand Identity", "Graphic Design", "Digital Branding"],
+    services: ["branding-creative", "web-design-development"],
+    featured: false,
+    headline: "Make the details of a space feel unmistakably yours.",
+    idea: "This sample concept gives The Decortown a visual language that feels approachable while keeping the products in focus.",
+    craft: "A clean layout system, tactile imagery and considered typography help different collections sit together.",
+    use: "The direction can support a consistent experience across the website, product stories and social channels.",
+    stills: [
+      { src: "/assets/images/decortown1.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/decortown2.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/decortown3.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/decortown4.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/decortown5.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/decortown6.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/decortown7.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/decortown8.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/decortown9.png", alt: "", shape: "landscape" },
+    ],
+  },
+  {
+    id: "reverie-developments",
+    title: "Reverie Developments",
     category: "Web",
-    kind: "image",
-    src: "/assets/images/brand-3.jpg",
-    poster: "/assets/images/brand-3.jpg",
-    description: "The SCAELIFY mark across digital touchpoints — this website is part of the same system.",
-    ratio: "landscape",
-  },
-  {
-    id: "street-blur",
-    title: "Street Blur",
-    category: "Creative",
-    kind: "video",
-    src: "/assets/videos/street-blur.mp4",
-    poster: "/assets/thumbnails/street-blur.jpg",
-    description: "Motion-blur street creative — movement as identity, shot for the scroll.",
-    ratio: "portrait",
-  },
-  {
-    id: "burning-chair",
-    title: "Burning Chair",
-    category: "Marketing",
-    kind: "video",
-    src: "/assets/videos/burning-chair.mp4",
-    poster: "/assets/thumbnails/burning-chair.jpg",
-    description: "A single striking image, held. Thumb-stopping concept creative for campaigns.",
-    ratio: "portrait",
-  },
-  {
-    id: "light-figure",
-    title: "Light Figure",
-    category: "Marketing",
-    kind: "video",
-    src: "/assets/videos/light-figure.mp4",
-    poster: "/assets/thumbnails/light-figure.jpg",
-    description: "Light, glitch and figure — motion-graphics-led short for launches and teasers.",
-    ratio: "portrait",
+    thumbnail: "/assets/thumbnails/reverie.png",
+    description: "A considered brand and digital direction for Reverie Developments, presenting places with clarity and confidence.",
+    status: "Client work",
+    format: "Brand identity and digital experience",
+    disciplines: ["Brand Strategy", "Digital Branding", "Website Design"],
+    services: ["brand-strategy", "web-design-development"],
+    featured: false,
+    headline: "A thoughtful first impression for places taking shape.",
+    idea: "This sample story positions Reverie Developments around the promise and possibility behind each new place.",
+    craft: "A restrained palette, clear typography and location-led imagery help information feel confident and easy to navigate.",
+    use: "The visual system can bring project pages, digital presentations and brand communications together.",
+    stills: [
+      { src: "/assets/images/reverie1.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/reverie2.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/reverie3.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/reverie4.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/reverie5.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/reverie6.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/reverie7.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/reverie8.png", alt: "", shape: "landscape" },
+      { src: "/assets/images/reverie9.png", alt: "", shape: "landscape" },
+    ],
   },
 ];
 
@@ -187,11 +298,11 @@ export const approach = [
 /** Content themes visible across the SCAELIFY studio library.
     Shown as focus areas — not as a client list. */
 export const focusAreas = [
-  { label: "FASHION & LIFESTYLE", count: 4 },
-  { label: "FOOD & HOSPITALITY", count: 3 },
-  { label: "BEAUTY & WELLNESS", count: 2 },
-  { label: "HOME & INTERIORS", count: 2 },
-  { label: "HEALTH & NUTRITION", count: 3 },
-  { label: "REAL ESTATE & DEVELOPMENTS", count: 4 },
-  { label: "BUSINESS & PROFESSIONAL SERVICES", count: 3 },
+  { label: "FASHION & LIFESTYLE",  },
+  { label: "FOOD & HOSPITALITY"},
+  { label: "BEAUTY & WELLNESS"},
+  { label: "HOME & INTERIORS"},
+  { label: "HEALTH & NUTRITION"},
+  { label: "REAL ESTATE & DEVELOPMENTS" },
+  { label: "BUSINESS & PROFESSIONAL SERVICES" },
 ];

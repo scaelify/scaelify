@@ -37,7 +37,7 @@ Menu and footer links come from `src/data/navigation.ts`. Social links are in `s
 ## Common edits
 
 - **Open or close a job:** set `status` to `"open"` or `"closed"` in `careers.ts`. The form's role list follows. If every role is closed, the page switches to a "no open roles" message.
-- **Add a project:** add it to `projects` in `content.ts` (homepage and shared fields), then add an entry with the same id in `work.ts` to give it a page. Keep `status` accurate: "Studio concept" is shown on the page.
+- **Update a project:** edit its entry in `projects` in `src/data/content.ts`. Each entry has one `thumbnail` path and nine gallery slots (`stills`). Put the files in `public/assets/projects/<id>/` as `thumbnail.jpg` and `still-01.jpg` through `still-09.jpg`, then add those paths and descriptive alt text to the entry. Project details are all in this same file; `/work` pages are generated from it.
 - **Change budget ranges:** `budgetOptions` in `contact.ts`.
 - **Colours:** `tailwind.config.ts` and the variables at the top of `globals.css`.
 

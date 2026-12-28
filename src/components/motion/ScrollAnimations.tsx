@@ -6,18 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { prefersReducedMotion } from "@/lib/scroll";
 
-/* ------------------------------------------------------------------ */
-/*  Declarative page animation. Mark up elements with:                 */
-/*    .hero-letter       letters rise into the page title              */
-/*    data-hero-fade     fades in after the title                      */
-/*    data-reveal        rises in when scrolled into view              */
-/*    data-clip          media opens up as it scrolls in               */
-/*    data-parallax      image drifts inside its frame                 */
-/*    data-words         text lights up word by word while scrolling   */
-/*    data-progress      element scales from 0 to 1 along its parent   */
-/*  Everything is rebuilt on each route and reverted on exit.          */
-/* ------------------------------------------------------------------ */
-
 export default function ScrollAnimations() {
   const pathname = usePathname();
 
