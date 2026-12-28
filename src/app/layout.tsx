@@ -8,6 +8,7 @@ import ScrollAnimations from "@/components/motion/ScrollAnimations";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Preloader from "@/components/ui/Preloader";
 import { site } from "@/data/content";
+import { Analytics } from "@vercel/analytics/next"
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     description: site.description,
     siteName: "SCAELIFY",
     type: "website",
-    images: [{ url: "/assets/logo/asset 8-.svg", width: 1280, height: 720, alt: "SCAELIFY brand film" }],
+    images: [{ url: "/assets/logo/scaelify-logo.svg", width: 1280, height: 720, alt: "SCAELIFY brand film" }],
   },
   twitter: { card: "summary_large_image", title: "SCAELIFY — Scale Smarter", description: site.description },
 };

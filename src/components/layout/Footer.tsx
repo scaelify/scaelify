@@ -136,7 +136,7 @@ export default function Footer() {
         >
           <div className="relative mx-auto aspect-[1800/426] w-full max-w-[1300px]">
             <Image
-              src="/assets/logo/asset 8-.svg"
+              src="/assets/logo/scaelify-footer-logo.svg"
               alt=""
               fill
               sizes="(max-width: 768px) 100vw, 1300px"
